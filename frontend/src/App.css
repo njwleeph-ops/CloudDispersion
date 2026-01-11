@@ -1,0 +1,486 @@
+/* =============================================================================
+   Fragment Cloud Dispersion Simulator - Full Page Layout
+   ============================================================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body,
+#root {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, sans-serif;
+    background-color: #0d0d0d;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+
+/* =============================================================================
+   App Layout - Full Screen
+   ============================================================================= */
+
+.app {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+header {
+    padding: 12px 24px;
+    background: #1a1a1a;
+    border-bottom: 1px solid #333;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+header h1 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: cyan;
+}
+
+header .subtitle {
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    overflow: hidden;
+}
+
+/* =============================================================================
+   Error Banner
+   ============================================================================= */
+
+.error-banner {
+    background: #3d1a1a;
+    border-bottom: 1px solid #ff4444;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.error-banner .error-icon {
+    font-size: 1.1rem;
+}
+
+.error-banner span {
+    flex: 1;
+    color: #ff6666;
+    font-size: 0.9rem;
+}
+
+.error-banner button {
+    background: none;
+    border: none;
+    color: #ff6666;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 0 8px;
+}
+
+.error-banner button:hover {
+    color: #ff9999;
+}
+
+/* =============================================================================
+   Controls Panel - Left Sidebar
+   ============================================================================= */
+
+.controls {
+    width: 260px;
+    min-width: 260px;
+    background: #1a1a1a;
+    border-right: 1px solid #333;
+    padding: 16px;
+    overflow-y: auto;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.control-section h3 {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: cyan;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-group label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.8rem;
+    color: #999;
+}
+
+.control-group input,
+.control-group select {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 6px 8px;
+    color: white;
+    font-size: 0.85rem;
+}
+
+.control-group input:focus,
+.control-group select:focus {
+    outline: none;
+    border-color: cyan;
+}
+
+.control-group input::-webkit-inner-spin-button {
+    opacity: 1;
+}
+
+.direction-inputs {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.direction-inputs label {
+    flex: 1;
+}
+
+.run-button {
+    background: linear-gradient(180deg, #00b3b3 0%, #008080 100%);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: auto;
+}
+
+.run-button:hover:not(:disabled) {
+    background: linear-gradient(180deg, #00cccc 0%, #009999 100%);
+}
+
+.run-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =============================================================================
+   Results Panel - Main Area
+   ============================================================================= */
+
+.results-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 16px;
+    gap: 12px;
+}
+
+/* =============================================================================
+   Summary Bar
+   ============================================================================= */
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    justify-content: center;
+    background: #1a1a1a;
+    border-radius: 6px;
+    padding: 12px 20px;
+    border: 1px solid #333;
+    flex-shrink: 0;
+}
+
+.summary-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.summary-item .label {
+    font-size: 0.7rem;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.summary-item .value {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: cyan;
+}
+
+/* =============================================================================
+   Tabs
+   ============================================================================= */
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.tabs button {
+    background: #2a2a2a;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 8px 16px;
+    color: #999;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tabs button:hover {
+    background: #333;
+    color: white;
+}
+
+.tabs button.active {
+    background: #333;
+    border-color: cyan;
+    color: cyan;
+}
+
+/* =============================================================================
+   Plots - Full Height
+   ============================================================================= */
+
+.plots {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.plot-container {
+    flex: 1;
+    background: #1a1a1a;
+    border-radius: 6px;
+    border: 1px solid #333;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.plot-container .js-plotly-plot,
+.plot-container .plotly {
+    flex: 1 !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+.plot-3d {
+    flex: 1;
+}
+
+.plot-wide {
+    flex: 1;
+}
+
+.stats-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.stats-grid .plot-container {
+    min-height: 0;
+    overflow: auto;
+}
+
+.no-data {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-size: 1rem;
+}
+
+/* =============================================================================
+   Hit Probability Section
+   ============================================================================= */
+
+.hit-prob-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+}
+
+.hit-prob-info {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 6px;
+    padding: 12px 16px;
+    flex-shrink: 0;
+}
+
+.hit-prob-info p {
+    margin: 2px 0;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+.hit-prob-info strong {
+    color: cyan;
+}
+
+/* =============================================================================
+   Statistics Table
+   ============================================================================= */
+
+.stats-table-container {
+    padding: 16px;
+    overflow: auto;
+    flex: 1;
+}
+
+.stats-table-container h3 {
+    font-size: 0.9rem;
+    color: cyan;
+    margin-bottom: 12px;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+.stats-table th {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: #777;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stats-table td {
+    color: #e0e0e0;
+}
+
+.stats-table tbody tr:hover {
+    background: #222;
+}
+
+.impact-stats {
+    margin-top: 12px;
+    padding: 10px;
+    background: #222;
+    border-radius: 4px;
+}
+
+.impact-stats p {
+    margin: 3px 0;
+    font-size: 0.85rem;
+}
+
+.impact-stats strong {
+    color: cyan;
+}
+
+/* =============================================================================
+   Responsive
+   ============================================================================= */
+
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+
+    .controls {
+        width: 100%;
+        min-width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-right: none;
+        border-bottom: 1px solid #333;
+        max-height: 200px;
+    }
+
+    .control-section {
+        flex: 1;
+        min-width: 150px;
+    }
+
+    .run-button {
+        margin-top: 0;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1rem;
+    }
+
+    .controls {
+        max-height: 250px;
+    }
+
+    .summary {
+        gap: 12px;
+    }
+
+    .summary-item .value {
+        font-size: 1rem;
+    }
+
+    .tabs button {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+}
